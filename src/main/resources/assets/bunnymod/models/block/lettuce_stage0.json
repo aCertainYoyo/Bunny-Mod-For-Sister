@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/crop",
+  "textures": {
+    "crop": "bunnymod:block/lettuce_stage0"
+  }
+}

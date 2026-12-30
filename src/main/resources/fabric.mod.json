@@ -1,0 +1,37 @@
+{
+	"schemaVersion": 1,
+	"id": "bunnymod",
+	"version": "${version}",
+	"name": "Bunny Mod For Sister",
+	"description": "Adds 53 rabbit breeds, plantable lettuce crops, tameable adult and baby bunnies, and Olive the Holland Lop!",
+	"authors": [
+		"aCertainYoyo"
+	],
+	"contact": {
+		"sources": "https://github.com/aCertainYoyo/Bunny-Mod-For-Sister"
+	},
+	"license": "MIT",
+	"icon": "assets/bunnymod/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.acertainyoyo.bunnymod.BunnyMod"
+		],
+		"client": [
+			"com.acertainyoyo.bunnymod.client.BunnyModClient"
+		]
+	},
+	"mixins": [
+		"bunnymod.mixins.json",
+		{
+			"config": "bunnymod.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4.1",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
