@@ -88,6 +88,7 @@ public enum RabbitBreed {
 
 	private static final RabbitBreed[] VALUES = values();
 	private static final RabbitBreed[] BY_ID = new RabbitBreed[VALUES.length + 1];
+	private static final RabbitBreed[] NATURAL_VALUES;
 
 	private static final RabbitBreed[] SNOWY_FAVORITES = {
 		DWARF_HOTOT, HIMALAYAN, CALIFORNIAN, BLANC_DE_HOTOT, BLANC_DE_BOUSCAT,
@@ -96,15 +97,20 @@ public enum RabbitBreed {
 	};
 
 	private static final RabbitBreed[] WARM_FAVORITES = {
-		HOLLAND_LOP, ENGLISH_LOP, BELGIAN_HARE, PALOMINO, NEW_ZEALAND,
+		ENGLISH_LOP, BELGIAN_HARE, PALOMINO, NEW_ZEALAND,
 		CREME_DARGENT, SATIN_ANGORA, FRENCH_ANGORA, MINI_SATIN, LIONHEAD,
 		HARLEQUIN, TRICOLOR, DWARF_LOP, STANDARD_REX, TAN
 	};
 
 	static {
+		java.util.List<RabbitBreed> natural = new java.util.ArrayList<>(VALUES.length);
 		for (RabbitBreed breed : VALUES) {
 			BY_ID[breed.id] = breed;
+			if (breed != HOLLAND_LOP) {
+				natural.add(breed);
+			}
 		}
+		NATURAL_VALUES = natural.toArray(RabbitBreed[]::new);
 	}
 
 	private final int id;
@@ -191,8 +197,13 @@ public enum RabbitBreed {
 		return stripped != null && stripped.trim().toLowerCase(Locale.ROOT).equals("olive");
 	}
 
+	public static boolean isSecretOnly(RabbitBreed breed) {
+		return breed == HOLLAND_LOP;
+	}
+
 	public static RabbitBreed pickNaturalBreed(LevelAccessor level, BlockPos pos, RandomSource random) {
-		// 65% chance to pick uniformly from all 53 breeds anywhere, 35% biome-flavored bonus!
+		// Olive (Holland Lop) is strictly nametag-only and never spawns naturally!
+		// 65% chance to pick uniformly from all natural breeds, 35% biome-flavored bonus.
 		if (random.nextFloat() < 0.35F) {
 			Holder<Biome> biome = level.getBiome(pos);
 			if (biome.is(BiomeTags.SPAWNS_WHITE_RABBITS)) {
@@ -202,15 +213,21 @@ public enum RabbitBreed {
 				return WARM_FAVORITES[random.nextInt(WARM_FAVORITES.length)];
 			}
 		}
-		return VALUES[random.nextInt(VALUES.length)];
+		return NATURAL_VALUES[random.nextInt(NATURAL_VALUES.length)];
 	}
 
 	public static RabbitBreed pickOffspringBreed(int parentAId, int parentBId, RandomSource random) {
 		RabbitBreed a = byId(parentAId);
 		RabbitBreed b = byId(parentBId);
-		// 10% chance of discovering a random new breed mutation when breeding!
+		if (isSecretOnly(a)) {
+			a = null;
+		}
+		if (isSecretOnly(b)) {
+			b = null;
+		}
+		// 10% chance of discovering a random new natural breed mutation when breeding (never Olive/Holland Lop!)
 		if (random.nextInt(10) == 0 || (a == null && b == null)) {
-			return VALUES[random.nextInt(VALUES.length)];
+			return NATURAL_VALUES[random.nextInt(NATURAL_VALUES.length)];
 		}
 		if (a != null && b != null) {
 			return random.nextBoolean() ? a : b;
