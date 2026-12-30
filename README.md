@@ -1,6 +1,6 @@
 # Bunny Mod For Sister
 
-A server & client **Fabric** mod for **Minecraft 26.4.1** featuring **53 real-world rabbit breeds**, plantable **Lettuce** crops, tameable adult & baby bunnies, and **Olive** the Holland Lop!
+A server & client **Fabric** mod for **Minecraft 26.3** featuring **53 real-world rabbit breeds**, plantable **Lettuce** crops, tameable adult & baby bunnies, and **Olive** the Holland Lop!
 
 ## Features
 
@@ -23,5 +23,5 @@ A server & client **Fabric** mod for **Minecraft 26.4.1** featuring **53 real-wo
 
 ## Installation
 
-1. Install **Minecraft Java Edition 26.4.1** with **Fabric Loader `>=0.20.1`** (Java 25).
-2. Place **Fabric API** (`0.170.1+26.4.1` or newer) and `bunny-mod-for-sister-1.0.0.jar` into the `mods` folder on **both** the server and client.
+1. Install **Minecraft Java Edition 26.3** with **Fabric Loader `>=0.20.1`** (Java 25).
+2. Place **Fabric API** (`0.170.0+26.3` or newer) and `bunny-mod-for-sister-1.0.0+26.3.jar` into the `mods` folder on **both** the server and client (or pair this `26.3` client jar with the `26.4.1` server jar on cross-version servers).
