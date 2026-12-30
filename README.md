@@ -10,7 +10,7 @@ A server & client **Fabric** mod for **Minecraft 26.3** featuring **53 real-worl
   - **Giant & Tall-Eared Breeds**: Flemish Giant, Continental Giant, Checkered Giant, Giant Chinchilla, Giant Papillon, Giant Angora, Blanc de Bouscat, Belgian Hare.
   - **Angora Wool Breeds (3D Fluffy Coat)**: English Angora, French Angora, Satin Angora.
   - **Classic Patterned, Rex & Heritage Breeds**: Dutch, Californian, Harlequin, Tri-Color, English Spot, Rhinelander, Blanc de Hotot, Mini Rex, Standard Rex, Mini Satin, Satin, New Zealand, American, American Sable, American Chinchilla, Standard Chinchilla, Silver Fox, Silver Marten, Tan, Havana, Lilac, Palomino, Creme d'Argent.
-- **"Olive" the Holland Lop**: Naming any adult or baby bunny **`Olive`** (with a Name Tag or renamed Spawn Egg) turns it into an adorable **Holland Lop** with floppy lop ears!
+- **"Olive" the Holland Lop (Nametag-Only Secret Variant)**: Naming any adult or baby bunny **`Olive`** (with a Name Tag or renamed Spawn Egg) transforms it into a broken chocolate-brown & snowy-white **Holland Lop** with floppy lop ears! This variant cannot be found naturally in the wild or from breeding.
 - **Lettuce & Planted Lettuce Crop**:
   - Find wild **Lettuce** from breaking grass/ferns or in village, shipwreck, and outpost chests.
   - Plant **Lettuce** directly onto Farmland just like carrots—no separate seeds required!
@@ -24,4 +24,4 @@ A server & client **Fabric** mod for **Minecraft 26.3** featuring **53 real-worl
 ## Installation
 
 1. Install **Minecraft Java Edition 26.3** with **Fabric Loader `>=0.20.1`** (Java 25).
-2. Place **Fabric API** (`0.170.0+26.3` or newer) and `bunny-mod-for-sister-1.0.0+26.3.jar` into the `mods` folder on **both** the server and client (or pair this `26.3` client jar with the `26.4.1` server jar on cross-version servers).
+2. Place **Fabric API** (`0.170.0+26.3` or newer) and `bunny-mod-for-sister-1.0.1+26.3.jar` into the `mods` folder on **both** the server and client (or pair this `26.3` client jar with the `26.4.1` server jar on cross-version servers).
