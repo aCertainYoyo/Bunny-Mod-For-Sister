@@ -1,0 +1,164 @@
+{
+  "ambientocclusion": false,
+  "textures": {
+    "cross": "bunnymod:block/corn_stage3",
+    "cob": "bunnymod:block/corn_cob",
+    "particle": "bunnymod:block/corn_cob"
+  },
+  "elements": [
+    {
+      "from": [
+        0.8,
+        -1,
+        8
+      ],
+      "to": [
+        15.2,
+        17,
+        8
+      ],
+      "rotation": {
+        "origin": [
+          8,
+          8,
+          8
+        ],
+        "axis": "y",
+        "angle": 45,
+        "rescale": true
+      },
+      "shade": false,
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#cross"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#cross"
+        }
+      }
+    },
+    {
+      "from": [
+        8,
+        -1,
+        0.8
+      ],
+      "to": [
+        8,
+        17,
+        15.2
+      ],
+      "rotation": {
+        "origin": [
+          8,
+          8,
+          8
+        ],
+        "axis": "y",
+        "angle": 45,
+        "rescale": true
+      },
+      "shade": false,
+      "faces": {
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#cross"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#cross"
+        }
+      }
+    },
+    {
+      "from": [
+        5.75,
+        14.5,
+        5.75
+      ],
+      "to": [
+        10.25,
+        22.0,
+        10.25
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            8,
+            12
+          ],
+          "texture": "#cob"
+        },
+        "south": {
+          "uv": [
+            4,
+            0,
+            12,
+            12
+          ],
+          "texture": "#cob"
+        },
+        "east": {
+          "uv": [
+            8,
+            0,
+            16,
+            12
+          ],
+          "texture": "#cob"
+        },
+        "west": {
+          "uv": [
+            2,
+            2,
+            10,
+            14
+          ],
+          "texture": "#cob"
+        },
+        "up": {
+          "uv": [
+            2,
+            2,
+            10,
+            10
+          ],
+          "texture": "#cob"
+        },
+        "down": {
+          "uv": [
+            4,
+            4,
+            12,
+            12
+          ],
+          "texture": "#cob"
+        }
+      }
+    }
+  ]
+}

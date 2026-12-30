@@ -1,6 +1,8 @@
 {
   "replace": false,
   "values": [
-    "bunnymod:lettuce"
+    "bunnymod:lettuce",
+    "bunnymod:bunny_hay",
+    "bunnymod:bunny_pellets"
   ]
 }

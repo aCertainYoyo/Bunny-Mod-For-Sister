@@ -58,5 +58,12 @@
   "bunnymod.breed.havana": "Havana",
   "bunnymod.breed.lilac": "Lilac",
   "bunnymod.breed.palomino": "Palomino",
-  "bunnymod.breed.creme_dargent": "Creme d'Argent"
+  "bunnymod.breed.creme_dargent": "Creme d'Argent",
+  "itemGroup.bunnymod.bunny_mod": "Bunny Mod",
+  "item.bunnymod.corn": "Corn",
+  "block.bunnymod.corn_crop": "Planted Corn",
+  "item.bunnymod.bunny_hay": "Bunny Hay",
+  "block.bunnymod.bunny_hay": "Bunny Hay",
+  "item.bunnymod.bunny_pellets": "Bunny Pellets",
+  "bunnymod.message.pellets_happy": "%s loved the Bunny Pellets!"
 }

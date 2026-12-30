@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "bunnymod:lettuce",
+    "minecraft:wheat",
+    "bunnymod:corn"
+  ],
+  "result": {
+    "count": 4,
+    "id": "bunnymod:bunny_pellets"
+  }
+}

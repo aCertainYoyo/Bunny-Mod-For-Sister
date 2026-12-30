@@ -1,14 +1,12 @@
 package com.acertainyoyo.bunnymod;
 
 import com.acertainyoyo.bunnymod.registry.ModBlocks;
+import com.acertainyoyo.bunnymod.registry.ModCreativeTabs;
 import com.acertainyoyo.bunnymod.registry.ModItems;
 import net.fabricmc.api.ModInitializer;
-import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.fabricmc.fabric.api.loot.v3.LootTableEvents;
 import net.fabricmc.fabric.api.registry.VillagerInteractionRegistries;
 import net.minecraft.resources.Identifier;
-import net.minecraft.world.item.CreativeModeTabs;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.storage.loot.BuiltInLootTables;
 import net.minecraft.world.level.storage.loot.LootPool;
@@ -43,16 +41,12 @@ public class BunnyMod implements ModInitializer {
 	public void onInitialize() {
 		ModBlocks.init();
 		ModItems.init();
-
-		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FOOD_AND_DRINKS).register(output -> {
-			output.insertAfter(Items.CARROT, ModItems.LETTUCE);
-		});
-		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.NATURAL_BLOCKS).register(output -> {
-			output.accept(ModItems.LETTUCE);
-		});
+		ModCreativeTabs.init();
 
 		VillagerInteractionRegistries.registerGatherableItem(ModItems.LETTUCE);
 		VillagerInteractionRegistries.registerCompostable(ModItems.LETTUCE);
+		VillagerInteractionRegistries.registerGatherableItem(ModItems.CORN);
+		VillagerInteractionRegistries.registerCompostable(ModItems.CORN);
 
 		LootTableEvents.MODIFY.register((key, tableBuilder, source, registries) -> {
 			if (!source.isBuiltin()) {
@@ -60,18 +54,30 @@ public class BunnyMod implements ModInitializer {
 			}
 			Identifier id = key.identifier();
 			if (GRASS_LOOT_TABLES.contains(id)) {
-				LootPool.Builder pool = LootPool.lootPool()
-					.when(LootItemRandomChanceCondition.randomChance(0.10F))
-					.add(LootItem.lootTableItem(ModItems.LETTUCE));
-				tableBuilder.withPool(pool);
+				tableBuilder.withPool(
+					LootPool.lootPool()
+						.when(LootItemRandomChanceCondition.randomChance(0.10F))
+						.add(LootItem.lootTableItem(ModItems.LETTUCE))
+				);
+				tableBuilder.withPool(
+					LootPool.lootPool()
+						.when(LootItemRandomChanceCondition.randomChance(0.10F))
+						.add(LootItem.lootTableItem(ModItems.CORN))
+				);
 			} else if (CHEST_LOOT_TABLES.contains(id)) {
-				LootPool.Builder pool = LootPool.lootPool()
-					.when(LootItemRandomChanceCondition.randomChance(0.45F))
-					.add(LootItem.lootTableItem(ModItems.LETTUCE));
-				tableBuilder.withPool(pool);
+				tableBuilder.withPool(
+					LootPool.lootPool()
+						.when(LootItemRandomChanceCondition.randomChance(0.45F))
+						.add(LootItem.lootTableItem(ModItems.LETTUCE))
+				);
+				tableBuilder.withPool(
+					LootPool.lootPool()
+						.when(LootItemRandomChanceCondition.randomChance(0.45F))
+						.add(LootItem.lootTableItem(ModItems.CORN))
+				);
 			}
 		});
 
-		LOGGER.info("Bunny Mod For Sister initialized with 53 rabbit breeds and plantable lettuce!");
+		LOGGER.info("Bunny Mod For Sister initialized with 53 rabbit breeds, lettuce, corn, bunny hay, and bunny pellets!");
 	}
 }

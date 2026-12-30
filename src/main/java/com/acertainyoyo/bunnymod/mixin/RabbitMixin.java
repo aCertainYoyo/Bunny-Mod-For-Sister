@@ -2,6 +2,7 @@ package com.acertainyoyo.bunnymod.mixin;
 
 import com.acertainyoyo.bunnymod.breed.RabbitBreed;
 import com.acertainyoyo.bunnymod.entity.TameableBunny;
+import com.acertainyoyo.bunnymod.entity.goal.BunnyEatHayGoal;
 import com.acertainyoyo.bunnymod.entity.goal.BunnyFollowOwnerGoal;
 import com.acertainyoyo.bunnymod.entity.goal.BunnySitGoal;
 import com.acertainyoyo.bunnymod.registry.ModItems;
@@ -18,6 +19,8 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.AgeableMob;
 import net.minecraft.world.entity.EntityReference;
 import net.minecraft.world.entity.EntitySpawnReason;
@@ -84,6 +87,7 @@ public abstract class RabbitMixin extends Animal implements TameableBunny {
 		Rabbit self = (Rabbit) (Object) this;
 		this.goalSelector.addGoal(1, new BunnySitGoal(self));
 		this.goalSelector.addGoal(3, new BunnyFollowOwnerGoal(self, 1.45D, 4.5F, 2.0F));
+		this.goalSelector.addGoal(5, new BunnyEatHayGoal(self));
 	}
 
 	@Inject(method = "finalizeSpawn", at = @At("TAIL"))
@@ -138,14 +142,16 @@ public abstract class RabbitMixin extends Animal implements TameableBunny {
 	public InteractionResult mobInteract(Player player, InteractionHand hand) {
 		ItemStack stack = player.getItemInHand(hand);
 
-		// 1. Taming adult OR baby bunnies with Lettuce!
-		if (!this.bunnymod$isTamed() && stack.is(ModItems.LETTUCE) && this.getVariant() != Rabbit.Variant.EVIL) {
+		// 1. Taming adult OR baby bunnies with Lettuce (33% chance) or Bunny Pellets (50% chance)!
+		boolean isTameFood = stack.is(ModItems.LETTUCE) || stack.is(ModItems.BUNNY_PELLETS);
+		if (!this.bunnymod$isTamed() && isTameFood && this.getVariant() != Rabbit.Variant.EVIL) {
 			if (!player.getAbilities().instabuild) {
 				stack.shrink(1);
 			}
 			this.playSound(SoundEvents.GENERIC_EAT.value(), 0.9F, this.isBaby() ? 1.35F : 1.05F);
 			if (!this.level().isClientSide()) {
-				if (this.random.nextInt(3) == 0) {
+				int chance = stack.is(ModItems.BUNNY_PELLETS) ? 2 : 3;
+				if (this.random.nextInt(chance) == 0) {
 					this.bunnymod$tame(player);
 					this.getNavigation().stop();
 					this.setTarget(null);
@@ -165,8 +171,34 @@ public abstract class RabbitMixin extends Animal implements TameableBunny {
 
 		// 2. Interacting with an already-tamed adult or baby bunny
 		if (this.bunnymod$isTamed()) {
-			// Feeding Lettuce heals damaged tamed bunnies (adults & babies!) first
-			if (stack.is(ModItems.LETTUCE) && this.getHealth() < this.getMaxHealth()) {
+			// Feeding Bunny Pellets gives super-healing (+8 HP), happy Regeneration & Speed zoomies, and breeds/grows!
+			if (stack.is(ModItems.BUNNY_PELLETS)) {
+				boolean hurt = this.getHealth() < this.getMaxHealth();
+				boolean canBreed = !this.isBaby() && this.getAge() == 0 && this.canFallInLove();
+				if (hurt || this.isBaby() || canBreed || !this.hasEffect(MobEffects.SPEED)) {
+					if (!player.getAbilities().instabuild) {
+						stack.shrink(1);
+					}
+					this.playSound(SoundEvents.GENERIC_EAT.value(), 0.9F, this.isBaby() ? 1.35F : 1.05F);
+					if (!this.level().isClientSide()) {
+						this.heal(8.0F);
+						this.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 200, 0));
+						this.addEffect(new MobEffectInstance(MobEffects.SPEED, 300, 0));
+						if (this.isBaby() && !this.isAgeLocked()) {
+							this.ageUp(AgeableMob.getSpeedUpSecondsWhenFeeding(-this.getAge()) * 2, true);
+						} else if (canBreed) {
+							this.setInLove(player);
+						}
+						this.level().broadcastEntityEvent(this, (byte) 7);
+						Component label = this.hasCustomName() ? this.getDisplayName() : this.bunnymod$getDisplayBreedName();
+						player.sendOverlayMessage(Component.translatable("bunnymod.message.pellets_happy", label));
+					}
+					return InteractionResult.SUCCESS;
+				}
+			}
+
+			// Feeding Lettuce or Bunny Hay heals damaged tamed bunnies (adults & babies!) first
+			if ((stack.is(ModItems.LETTUCE) || stack.is(ModItems.BUNNY_HAY)) && this.getHealth() < this.getMaxHealth()) {
 				if (!player.getAbilities().instabuild) {
 					stack.shrink(1);
 				}

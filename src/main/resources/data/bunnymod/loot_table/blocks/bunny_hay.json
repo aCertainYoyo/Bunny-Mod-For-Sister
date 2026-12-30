@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:block",
+  "modifier": {
+    "type": "minecraft:explosion_decay"
+  },
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "bunnymod:bunny_hay"
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "bunnymod:blocks/bunny_hay"
+}
